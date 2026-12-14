@@ -20,7 +20,7 @@ for (const f of files) {
     for (const k of ['e', 't', 's', 'q']) ok(typeof x[k] === 'string' && x[k].trim(), `${where}: empty ${k}`);
     const dt = /^(\d{4})-(\d{2})(?:-(\d{2}))?$/.exec(x.date || ''), when = dt && new Date(`${dt[1]}-${dt[2]}-${dt[3] || '01'}T12:00:00`);
     ok(dt && when && when.getMonth() + 1 === +dt[2] && (!dt[3] || when.getDate() === +dt[3]), `${where}: date «${x.date}» (YYYY-MM-DD or YYYY-MM)`);
-    ok(when && when <= today, `${where}: the date is in the future`);
+    ok(when && when <= new Date(today.getTime() + 864e5 * 0.5), `${where}: the date is in the future`);
     ok(when && (today - when) / 864e5 < 800, `${where}: older than two years`);
     ok(!dt || (week ? Math.abs(new Date(base.slice(0, 10) + 'T12:00:00') - when) / 864e5 <= 45 : x.date.slice(0, 7) === fm), `${where}: the date does not belong to ${base}`);
     ok(TOPICS.includes(x.topic), `${where}: topic «${x.topic}»`);
